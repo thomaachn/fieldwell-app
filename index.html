@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f2">
+  <meta name="description" content="A private, offline-first personal fitness, food and hydration companion.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Fieldwell">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Fieldwell — Personal Health</title>
+</head>
+<body>
+  <div class="app-frame">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Fieldwell home" data-tab-link="home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3C12 9 7 14 7 20a9 9 0 0 0 18 0c0-6-5-11-9-17Z"/><path d="M11 21c.5 2.2 2.2 3.7 4.8 4.1"/></svg></span>
+        <span><strong>fieldwell</strong><small>YOUR PERSONAL HEALTH</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="offline-pill"><i></i><span id="connection-label">Local-first</span></span>
+        <button class="icon-button" id="open-settings" aria-label="Settings" title="Settings">⚙</button>
+      </div>
+    </header>
+
+    <main id="app-main">
+      <section class="screen active" id="screen-home" data-screen="home">
+        <div class="page-intro">
+          <p class="eyebrow" id="today-label">YOUR DAILY CHECK-IN</p>
+          <h1 id="greeting">Build a good day.</h1>
+          <p class="subhead">Small, considered choices add up. Here's your plan for today.</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-content">
+            <span class="hero-kicker">TODAY, AT YOUR PACE</span>
+            <h2 id="hero-title">Start with one good step.</h2>
+            <p id="hero-description">Set up your profile, then build a routine that fits your life.</p>
+            <button class="button button-light" data-go="train" id="hero-action">Set up my routine <span>↗</span></button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="art-sun"></div><div class="art-hill art-hill-back"></div><div class="art-hill art-hill-front"></div><div class="art-person"><span></span></div></div>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">YOUR SNAPSHOT</p><h2>Today's balance</h2></div><span class="muted tiny" id="snapshot-date"></span></div>
+        <div class="metric-grid">
+          <button class="metric-card metric-mint" data-go="train"><span class="metric-icon">↗</span><span class="metric-label">TRAINING</span><strong id="metric-workout">Not planned</strong><small id="metric-workout-sub">Make a plan</small><span class="metric-link">Open plan ↗</span></button>
+          <button class="metric-card metric-blue" data-go="water"><span class="metric-icon">◒</span><span class="metric-label">WATER INTAKE</span><strong id="metric-water">0 ml</strong><small id="metric-water-sub">Set a personal target</small><span class="metric-link">Log water ↗</span></button>
+          <button class="metric-card metric-peach" data-go="kitchen"><span class="metric-icon">⌂</span><span class="metric-label">KITCHEN</span><strong id="metric-pantry">No items yet</strong><small id="metric-pantry-sub">Add what you have</small><span class="metric-link">Open pantry ↗</span></button>
+          <button class="metric-card metric-lavender" data-go="progress"><span class="metric-icon">⌁</span><span class="metric-label">CONSISTENCY</span><strong id="metric-streak">Your story starts here</strong><small id="metric-streak-sub">Log your first session</small><span class="metric-link">See progress ↗</span></button>
+        </div>
+
+        <div class="section-heading"><div><p class="eyebrow">YOUR NEXT STEP</p><h2>Today's focus</h2></div></div>
+        <div class="focus-list" id="focus-list"></div>
+        <div class="privacy-note"><span class="privacy-symbol">⌑</span><p><strong>Your data stays on this device.</strong><br>Fieldwell's core features work locally. Export a backup from Settings so you can restore your records if you change devices or clear browser data.</p></div>
+      </section>
+
+      <section class="screen" id="screen-train" data-screen="train">
+        <div class="page-intro"><p class="eyebrow">MOVEMENT & STRENGTH</p><h1>Your training studio.</h1><p class="subhead">Plans built around your equipment, experience and time — with the reasoning visible.</p></div>
+        <div class="panel profile-strip"><div class="profile-avatar">✳</div><div class="profile-strip-copy"><strong id="training-profile-title">Let's personalise your plan</strong><span id="training-profile-copy">A few details help tailor your workout template.</span></div><button class="text-button" id="edit-profile-from-train">Edit profile ↗</button></div><div id="training-safety-warning" class="note-box safety-alert" hidden><strong>Review your safety notes before training</strong><p id="training-safety-copy">This prototype cannot interpret or enforce medical restrictions.</p></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR PLAN</p><h2 id="plan-title">Full-body template</h2></div><span class="tag tag-green" id="plan-tag">STARTER</span></div><p class="panel-description" id="plan-description">A balanced starting point. Generate a plan once you choose your goal and equipment.</p><div class="plan-meta" id="plan-meta"></div><div id="workout-plan" class="exercise-list"></div><div class="button-row"><button class="button button-primary" id="generate-workout">Build my workout ↗</button><button class="button button-outline" id="start-workout" disabled>Start session</button></div><p class="microcopy">Template guidance only. Adjust for your ability and any professional advice. Stop if you experience pain, dizziness or unusual symptoms.</p></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Equipment you can use</h2></div><button class="text-button" id="reset-equipment">Reset</button></div><p class="panel-description">Select what is usually available at your gym. Exercise choices update to match.</p><div class="chip-grid" id="equipment-grid"></div><form class="inline-form" id="custom-equipment-form"><input id="custom-equipment" placeholder="Add another machine" maxlength="48" aria-label="Custom equipment"><button class="button button-small button-outline" type="submit">Add</button></form></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">YOUR TRAINING LOG</p><h2>Recent sessions</h2></div></div><div id="recent-workouts" class="empty-state compact-empty"><span class="empty-illustration">↗</span><strong>Your progress starts with a log</strong><p>Complete a session to build your personal training history.</p></div></div>
+      </section>
+
+      <section class="screen" id="screen-kitchen" data-screen="kitchen">
+        <div class="page-intro"><p class="eyebrow">YOUR KITCHEN, YOUR CHOICES</p><h1>Make what's possible.</h1><p class="subhead">Tell Fieldwell what's available. It can suggest meals and prepare a checklist — you approve every item before shopping.</p></div>
+        <div class="kitchen-stats"><div class="kitchen-stat"><strong id="pantry-count">0</strong><span>ingredients tracked</span></div><div class="kitchen-stat"><strong id="expiring-count">0</strong><span>items to review soon</span></div><div class="kitchen-stat"><strong id="shopping-count">0</strong><span>items on checklist</span></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">STEP 1</p><h2>What's in your kitchen?</h2></div><span class="step-number">01</span></div><form id="pantry-form" class="form-grid"><label class="field field-wide">Ingredient<select id="pantry-food"></select></label><label class="field">Quantity<input id="pantry-quantity" type="number" min="0.01" step="any" value="500" required></label><label class="field">Unit<select id="pantry-unit"><option value="g">grams (g)</option><option value="kg">kilograms (kg)</option><option value="ml">millilitres (ml)</option><option value="l">litres (L)</option><option value="pcs">pieces</option></select></label><label class="field field-wide">Or enter an ingredient not listed<input id="pantry-custom-name" maxlength="60" placeholder="e.g. green gram, curry leaves"></label><label class="field field-wide">Best before (optional)<input id="pantry-expiry" type="date"></label><button type="submit" class="button button-primary field-wide">Add to my kitchen +</button></form><p class="microcopy">Use the food's raw or cooked form that matches your selection. Quantity-based nutrition is an estimate; packaged labels are preferable for branded foods.</p></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">STEP 2</p><h2>Your pantry</h2></div><button class="text-button" id="clear-pantry">Clear all</button></div><div id="pantry-list" class="inventory-list"><div class="empty-state compact-empty"><span class="empty-illustration">⌂</span><strong>Your kitchen is ready to be mapped</strong><p>Add a few ingredients above to get tailored recipe suggestions.</p></div></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">STEP 3</p><h2>Cook something</h2></div><span class="tag tag-blue">INGREDIENT-MATCHED</span></div><p class="panel-description">Choose a recipe to compare its ingredients with your pantry. The list will account for what you already have.</p><div id="recipe-list" class="recipe-list"></div></div>
+        <div class="panel assessment-panel"><div class="panel-head"><div><p class="eyebrow">FOOD CHECK</p><h2>Understand what's on your plate</h2></div><span class="tag tag-green">EXPLAINABLE</span></div><p class="panel-description">Review the nutrients in a serving and what they may mean for your goals. Food is not simply “good” or “bad”; portion, frequency and your overall diet matter.</p><form id="assess-food-form" class="food-assessment-form"><label class="field">Ingredient or food<select id="assess-food-select"></select></label><label class="field">Portion (g)<input id="assess-food-portion" type="number" min="1" max="3000" step="1" value="100" required></label><button type="submit" class="button button-outline">Analyse estimated nutrition</button></form><div id="food-assessment-output"></div><div class="divider"></div><p class="microcopy">Catalogue values are estimates for the listed preparation, not necessarily the food you cooked. Packaged product labels are more specific. The catalogue does not distinguish naturally occurring sugar from added sugar unless label data is entered separately.</p></div>
+        <div class="panel assessment-panel"><div class="panel-head"><div><p class="eyebrow">PACKAGED FOOD LABEL</p><h2>Check a product you buy</h2></div><span class="tag tag-blue">MANUAL ENTRY</span></div><p class="panel-description">Enter values from the label. We will show the amounts per serving and highlight considerations without making a blanket health judgement.</p><form id="label-food-form" class="form-grid"><label class="field field-wide">Product name<input id="label-product-name" maxlength="80" placeholder="e.g. breakfast cereal" required></label><label class="field">Serving size (g/ml)<input id="label-serving" type="number" min="1" max="2000" step="any" value="30" required></label><label class="field">Energy (kcal)<input id="label-calories" type="number" min="0" max="5000" step="any" placeholder="Optional"></label><label class="field">Protein (g)<input id="label-protein" type="number" min="0" max="500" step="any" placeholder="Optional"></label><label class="field">Carbohydrate (g)<input id="label-carbs" type="number" min="0" max="500" step="any" placeholder="Optional"></label><label class="field">Total fat (g)<input id="label-fat" type="number" min="0" max="500" step="any" placeholder="Optional"></label><label class="field">Saturated fat (g)<input id="label-satfat" type="number" min="0" max="500" step="any" placeholder="Optional"></label><label class="field">Fibre (g)<input id="label-fibre" type="number" min="0" max="500" step="any" placeholder="Optional"></label><label class="field">Sodium (mg)<input id="label-sodium" type="number" min="0" max="100000" step="any" placeholder="Optional"></label><label class="field">Added sugar (g)<input id="label-sugar" type="number" min="0" max="500" step="any" placeholder="Optional"></label><button type="submit" class="button button-primary field-wide">Explain this label</button></form><div id="label-assessment-output"></div></div>
+        <div class="panel" id="shopping-panel"><div class="panel-head"><div><p class="eyebrow">STEP 4</p><h2>Review shopping checklist</h2></div><span class="step-number">04</span></div><div id="shopping-list" class="empty-state compact-empty"><span class="empty-illustration">☷</span><strong>No shopping list yet</strong><p>Choose a recipe above to calculate missing ingredients.</p></div></div>
+      </section>
+
+      <section class="screen" id="screen-water" data-screen="water">
+        <div class="page-intro"><p class="eyebrow">HYDRATION & DAILY RHYTHM</p><h1>Keep water within reach.</h1><p class="subhead">Track what you drink. We'll show your pattern without pretending one target fits everyone.</p></div>
+        <div class="water-hero"><div><span class="hero-kicker">TODAY'S LOG</span><div class="water-big"><strong id="water-total">0</strong><span>ml</span></div><p id="water-progress-copy">Set your own target to see progress.</p></div><div class="water-glass" aria-hidden="true"><div class="glass-liquid" id="glass-liquid"></div><span>H₂O</span></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">QUICK LOG</p><h2>What did you drink?</h2></div><span class="tag tag-blue">TODAY</span></div><div class="water-quick-grid"><button class="water-quick" data-water="150"><span class="water-mini">◒</span><strong>150 ml</strong><small>Small glass</small></button><button class="water-quick" data-water="250"><span class="water-mini">◒</span><strong>250 ml</strong><small>Glass</small></button><button class="water-quick" data-water="500"><span class="water-mini">◓</span><strong>500 ml</strong><small>Bottle</small></button><button class="water-quick" data-water="750"><span class="water-mini">◓</span><strong>750 ml</strong><small>Large bottle</small></button></div><form id="custom-water-form" class="inline-form"><input id="custom-water-amount" type="number" min="1" max="5000" step="any" placeholder="Custom amount (ml)" aria-label="Custom water amount in millilitres" required><button class="button button-small button-primary" type="submit">Log water +</button></form><div id="water-log" class="water-log"></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">PERSONALISE</p><h2>Your hydration preferences</h2></div></div><p class="panel-description">Set a tracking target for plain drinking water based on guidance appropriate to your situation or your clinician's advice. This app does not prescribe an individualized fluid requirement; water from food and other drinks is not included in this tracker.</p><form id="hydration-settings-form" class="form-grid"><label class="field">Daily plain-water tracking target (ml)<input id="water-target" type="number" min="250" max="10000" step="50" placeholder="Enter your chosen target"></label><label class="field">Usual bottle size (ml)<select id="water-bottle"><option value="250">250 ml</option><option value="500">500 ml</option><option value="750">750 ml</option><option value="1000">1,000 ml</option><option value="1500">1,500 ml</option></select></label><button class="button button-primary field-wide" type="submit">Save preferences</button></form><div class="note-box"><strong>Science & safety</strong><p>Needs vary with activity, heat, diet and health. Don't force fluids to reach a number. Exercise in heat or for long periods may require a different plan. Follow medical advice if you have a fluid restriction or a condition affecting fluid balance.</p></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">LIGHT-TOUCH REMINDERS</p><h2>Build a gentle routine</h2></div></div><form id="reminder-form" class="form-grid"><label class="field">Start time<input id="reminder-start" type="time" value="09:00"></label><label class="field">End time<input id="reminder-end" type="time" value="20:00"></label><label class="field field-wide">Reminder interval<select id="reminder-interval"><option value="60">Every hour</option><option value="90">Every 90 minutes</option><option value="120">Every 2 hours</option><option value="180">Every 3 hours</option></select></label><label class="check-field field-wide"><input type="checkbox" id="reminders-enabled"><span>Show reminders while the app is open</span></label><button type="submit" class="button button-outline field-wide">Save reminder schedule</button></form><p class="microcopy">Browser-based reminders in this first build are best-effort while the app is open; iOS may not deliver scheduled notifications when the app is closed.</p></div>
+      </section>
+
+      <section class="screen" id="screen-progress" data-screen="progress">
+        <div class="page-intro"><p class="eyebrow">LOOK BACK, LEARN, ADJUST</p><h1>Your progress, not perfection.</h1><p class="subhead">Review trends from the records you choose to track. A pattern is a clue, not a diagnosis.</p></div>
+        <div class="metric-grid progress-metrics"><div class="metric-card metric-mint"><span class="metric-label">WORKOUTS LOGGED</span><strong id="progress-workouts">0</strong><small>Recorded sessions</small></div><div class="metric-card metric-blue"><span class="metric-label">WATER TODAY</span><strong id="progress-water">0 ml</strong><small>Fluid entries logged</small></div><div class="metric-card metric-peach"><span class="metric-label">PANTRY</span><strong id="progress-pantry">0 items</strong><small>Tracked ingredients</small></div><div class="metric-card metric-lavender"><span class="metric-label">WEIGHT LOG</span><strong id="progress-weight">—</strong><small>Latest, if tracked</small></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">OPTIONAL TRACKER</p><h2>Body-weight log</h2></div></div><p class="panel-description">Only track this if it's useful and comfortable for you. Short-term changes often reflect fluid and other normal variation.</p><form id="weight-form" class="inline-form"><input type="number" id="body-weight" min="20" max="500" step="0.1" placeholder="Weight in kg" aria-label="Body weight in kilograms" required><button class="button button-small button-primary" type="submit">Save entry +</button></form><div id="weight-history" class="history-list"></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Your timeline</h2></div></div><div id="activity-timeline" class="timeline"></div></div>
+        <div class="panel"><div class="panel-head"><div><p class="eyebrow">WHY THIS RECOMMENDATION?</p><h2>Evidence & limitations</h2></div></div><div class="evidence-item"><span class="evidence-dot">01</span><div><strong>Training rules</strong><p>The review register uses ACSM’s <em>Progression Models in Resistance Training for Healthy Adults</em> (2009) and WHO’s <em>Guidelines on Physical Activity and Sedentary Behaviour</em> (2020) as starting references. This generator is simplified and has not yet been fully audited against the complete guidance.</p></div></div><div class="evidence-item"><span class="evidence-dot">02</span><div><strong>Food estimates</strong><p>The next verification pass should use ICMR–NIN’s <em>Dietary Guidelines for Indians</em> (2024) and the <em>Indian Food Composition Tables</em> (2017). The starter catalogue is generic estimates, not an official database import. See SCIENCE_REVIEW.md in the project.</p></div></div><div class="evidence-item"><span class="evidence-dot">03</span><div><strong>Personal health</strong><p>This app is for general wellness and record keeping. It does not diagnose conditions or replace a clinician or registered dietitian, especially for medical nutrition needs, injuries, allergies or fluid restrictions. Ingredient allergy matching is basic and cannot check cross-contact.</p></div></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="home"><span class="nav-icon">⌂</span><span>Today</span></button>
+      <button class="nav-item" data-tab="train"><span class="nav-icon">↗</span><span>Train</span></button>
+      <button class="nav-item" data-tab="kitchen"><span class="nav-icon">◫</span><span>Kitchen</span></button>
+      <button class="nav-item" data-tab="water"><span class="nav-icon">◒</span><span>Water</span></button>
+      <button class="nav-item" data-tab="progress"><span class="nav-icon">⌁</span><span>Insights</span></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head"><div><p class="eyebrow">YOUR LOCAL PROFILE</p><h2 id="modal-title">Make this yours.</h2></div><button class="icon-button" id="close-settings" aria-label="Close settings">×</button></div>
+      <form id="profile-form" class="form-grid">
+        <label class="field field-wide">What should we call you? (optional)<input id="profile-name" maxlength="40" placeholder="Your name"></label>
+        <label class="field">Primary goal<select id="profile-goal"><option value="muscle">Build muscle</option><option value="strength">Build strength</option><option value="general">General fitness</option><option value="fat-loss">Fat loss</option></select></label>
+        <label class="field">Experience<select id="profile-experience"><option value="beginner">New to training</option><option value="intermediate">Some experience</option><option value="advanced">Experienced</option></select></label>
+        <label class="field">Days available / week<select id="profile-days"><option value="2">2 days</option><option value="3">3 days</option><option value="4">4 days</option><option value="5">5 days</option><option value="6">6 days</option></select></label>
+        <label class="field">Time per session<select id="profile-minutes"><option value="20">20 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">60 minutes</option><option value="75">75 minutes</option></select></label>
+        <label class="field">Body weight (optional, kg)<input id="profile-weight" type="number" min="20" max="500" step="0.1" placeholder="e.g. 70"></label>
+        <label class="field">Age (optional)<input id="profile-age" type="number" min="13" max="110" step="1" placeholder="Years"></label>
+        <label class="field field-wide">Food preferences / dietary notes<textarea id="profile-diet" rows="2" maxlength="300" placeholder="Vegetarian, foods you prefer, etc."></textarea></label>
+        <label class="field field-wide">Food allergies (comma-separated)<input id="profile-allergies" maxlength="200" placeholder="e.g. milk, egg, peanut, gluten"><span class="small-muted">Basic ingredient-name filter only. It cannot verify packaged-food labels or cross-contact.</span></label>
+        <label class="field field-wide">Injuries or other important medical constraints<textarea id="profile-safety" rows="2" maxlength="500" placeholder="e.g. shoulder injury, prescribed fluid restriction. This is stored only on this device."></textarea></label>
+        <div class="note-box field-wide"><strong>Before you save</strong><p>Goals and restrictions help filter suggestions but do not medically validate a plan. If you have a condition, injury, allergy or prescribed fluid restriction, use individualized professional advice.</p></div>
+        <button type="submit" class="button button-primary field-wide">Save my profile</button>
+      </form>
+      <div class="settings-utilities"><button id="export-data" class="button button-outline">Export backup JSON</button><label class="button button-outline import-label">Restore backup<input type="file" id="import-data" accept="application/json,.json" hidden></label><button id="reset-data" class="text-button danger-text">Delete all local data</button></div>
+      <p class="microcopy">Data is saved in this browser on this device. It is not synced to another phone automatically. Export a backup before changing devices or clearing site data.</p>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
