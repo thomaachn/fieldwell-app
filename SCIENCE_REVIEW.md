@@ -13,11 +13,61 @@ Use current editions and confirm the precise advice, population and limitations 
 - **Packaged foods:** the actual declared label for the specific brand/serving should override generic catalogue estimates.
 - **Hydration:** avoid universal prescriptions. Guidance needs to distinguish ordinary daily fluid intake, prolonged exercise, heat exposure, electrolyte losses and medical fluid restrictions.
 
+## Active review focus for this pass
+
+- Keep user-entered water targets clearly framed as personal tracking choices rather than universal prescriptions.
+- Label starter nutrition values as approximate references and avoid implying that missing nutrient values are zero.
+- Keep exercise, food and hydration guidance explicitly separate from medical advice and user-specific clinical restrictions.
+
+## Deeper evidence audit: exercise and hydration rules
+
+### Exercise prescription and progression
+
+The app currently generates a deterministic workout plan from equipment + goal + experience rather than a validated adaptive progression model. That is acceptable as a transparent starter template, but it should be described as a rule-based exercise selection tool, not as a fully evidence-audited training prescription.
+
+Evidence basis to review before stronger coaching claims:
+- ACSM: "Progression Models in Resistance Training for Healthy Adults" (Medicine & Science in Sports & Exercise, 2009; DOI: 10.1249/MSS.0b013e3181915670). This paper frames progression around load, volume, exercise selection, technique and recovery; it does not support a fixed, app-generated plan as a universal optimum for every adult.
+- WHO: "Guidelines on Physical Activity and Sedentary Behaviour" (2020) provides broad population-level recommendations on activity volume and sedentary time, but not individualized program design for a specific user.
+
+Current app behaviour that is broadly consistent with the evidence framing:
+- the plan is equipment-aware and easy to inspect
+- the user is expected to track actual worked sets/reps/loads
+- progression is deliberately not automatic and the app warns against forced progression
+
+Current gaps that need explicit documentation before making stronger claims:
+- no RIR/effort check or weekly volume review
+- no fatigue/recovery logic across sessions
+- no individualized adjustment for pain, injury, previous training history, or medical restrictions
+- no periodized volume-load progression rules to keep the build aligned with evidence-based resistance progression
+
+Conclusion: the current exercise logic is best classified as a general-purpose starter template. It is not yet a validated coaching system and should not be marketed as one.
+
+### Hydration and fluid goals
+
+The app presents water tracking as a personal log and uses a user-entered target rather than a universal prescription. This is directionally consistent with a cautious, non-prescriptive hydration model.
+
+Evidence basis to review before stronger claims:
+- ACSM Position Stand: "Exercise and Fluid Replacement" (Medicine & Science in Sports & Exercise, 2007; DOI: 10.1249/mss.0b013e31802ca597)
+- WHO physical activity guidance (2020) on health benefit estimates and safe activity, with hydration needs interpreted in context rather than as a uniform number for all users
+
+Current app behaviour that is consistent with the evidence framing:
+- water is tracked as plain drinking water only
+- other beverages and water in food are intentionally excluded from this tracker
+- the UI emphasizes that the target is user-chosen and not a medical recommendation
+- the app warns against forcing fluids and flags medical restrictions or fluid restrictions
+
+Current gaps to document clearly:
+- exercise heat exposure, prolonged exercise, and high sweat rates can require different hydration needs
+- medical fluid restrictions, kidney disease, heart failure or other clinical constraints can make a generic target unsafe
+- reminder timing is best-effort only while the app is open and cannot be relied upon as a clinically safe hydration manager
+
+Conclusion: the current hydration logic is a reasonable personal tracking feature, not a medical hydration algorithm. It should remain explicitly framed as a user-controlled log with safety caveats.
+
 ## Current prototype rules and limits
 
 | Area | Current implementation | Required validation before stronger claims |
 |---|---|---|
-| Exercise selection | Selects one available movement from six full-body movement categories if equipment matches | Audit contraindications, exercise variants, balance, workload and suitability by experience |
+| Exercise selection and visuals | Full-body template selects available movements across movement categories; optional six-day PPL schedule gives A/B days different muscle emphasis and selects equipment-matched variations; missed sessions can follow the weekday plan or the next uncompleted rotation item; offline vector cues show approximate start/finish poses; Sunday remains rest | Audit contraindications, exercise variants, balance, workload and suitability by experience; ensure illustrations match movement/equipment variants; schedule does not adapt to recovery or logged performance |
 | Sets/reps/rest | Simple goal/experience templates; rest intervals are generic suggestions | Compare all ranges against current exercise-science guidance; clarify effort/RIR and session-volume limitations |
 | Progression | User records actual sets, reps and loads; no automatic load increase | Add a validated progression rule and multi-session regression tests before recommending changes |
 | Nutrient values | Small starter catalogue; generic values, basis shown per food | Replace/verify per food, source version, preparation, unit, energy calculation and missing-data handling |

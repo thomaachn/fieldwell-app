@@ -1,13 +1,12 @@
 # Fieldwell — Personal Fitness & Nutrition Agent (MVP)
 
-Fieldwell is an offline-first, iPhone-friendly personal fitness, kitchen, nutrition and hydration companion. This is a working first prototype, not a medical product or a fully validated coaching system.
+Fieldwell is an offline-first, iPhone-friendly personal fitness and hydration companion. This is a working first prototype, not a medical product or a fully validated coaching system.
 
 ## What is implemented
 
-- **Today dashboard:** workout, water, pantry and consistency snapshot.
-- **Training:** editable gym equipment inventory; rule-based full-body workout template; movement instructions; set/rep/rest guidance; live session logging; local workout history.
-- **Kitchen:** ingredient inventory with quantities/units/optional best-before dates; starter recipe set; compare recipe requirements against recorded stock; calculate missing quantities; edit and approve the shopping checklist; mark bought items to update pantry. No purchases are made automatically.
-- **Food insights:** estimates from the built-in reference catalogue and manual packaged-food-label analysis. Shows nutrition values, possible positives and things to consider without categorizing a food as universally “bad.” Basic recipe filtering supports user-entered allergy keywords, but does not verify packaged labels or cross-contact.
+- **Today dashboard:** workout, water and consistency snapshot.
+- **Training:** editable gym equipment inventory; rule-based full-body template or an exact six-day Push/Pull/Legs schedule with recovery/core day; local start/finish exercise reference photos; set/rep/rest guidance; live session logging; local workout history.
+- **Food insights:** temporarily removed from the visible app. Shows nutrition values, possible positives and things to consider without categorizing a food as universally “bad.” Basic recipe filtering supports user-entered allergy keywords, but does not verify packaged labels or cross-contact.
 - **Hydration:** one-tap plain-water logging, custom entries, a user-entered plain-water tracking target, daily total and optional best-effort in-app reminders. The first build does not count water in foods or other drinks.
 - **Progress:** local workout history, optional body-weight log and an activity timeline.
 - **Privacy:** no sign-in, no analytics, no paid API calls, no server database. App records are stored in the current browser's local storage. Export and restore use a JSON backup.
@@ -16,6 +15,12 @@ Fieldwell is an offline-first, iPhone-friendly personal fitness, kitchen, nutrit
 ## Run on Windows
 
 Install Python 3 if it is not already available. No `npm install` or Python packages are required.
+
+### Use the included launcher
+
+Double-click `run-local.bat`. It starts a local server, opens `http://localhost:8000`, and keeps the server running until you close the terminal window.
+
+### Use PowerShell
 
 1. Extract this folder to a convenient location.
 2. Open PowerShell in the extracted `personal-health-agent` folder.
@@ -50,7 +55,7 @@ Publishing instructions can vary as hosting providers change. The repository nee
 
 ## How the rules work
 
-- Workout generation is a transparent, deterministic template that selects movements compatible with selected equipment and supplies general set/rep/rest guidance based on the selected goal and experience. It does not assess form or diagnose injuries, and it does not yet implement an evidence-audited adaptive periodization model.
+- Workout generation is a transparent, deterministic template. The PPL preset follows a Monday–Saturday split: Push A, Pull A, Legs, Recovery + Core, Push B and Pull B, with Sunday as rest. It supplies set/rep/rest guidance and should be adjusted for available equipment, recovery and professional advice. Exercise illustrations are original, simplified vector cues showing approximate start and finish positions; they are not form correction, and they may not represent every equipment variation precisely. The optional six-day schedule runs Push A, Pull A, Legs A, Push B, Pull B, Legs B from Monday through Saturday, with Sunday as rest. A/B sessions use different emphasis and exercise variations where equipment permits. For missed sessions, choose the weekday workout or continue from the next PPL workout after your latest completed session; Sunday remains a rest day. Shorter session settings use fewer movements. It does not assess form or diagnose injuries, and it does not implement an evidence-audited adaptive periodization model.
 - Progression is deliberately not automatic. Log actual sets/reps/loads and make changes gradually, considering technique and effort.
 - Food catalogue values are generic approximate values tied to a displayed food preparation/basis. They are starter data, not a validated national food database import. Actual recipe values vary with ingredients, brand, preparation and serving size. Packaged label entry uses only the values you provide.
 - The sodium/saturated-fat notes are context prompts, not a clinical score. Sugar on the generic catalogue is **not** treated as added sugar.
@@ -63,7 +68,7 @@ This build is the first runnable foundation. Before relying on it for an ongoing
 
 1. Audit every scientific rule against current authoritative references and document the supporting evidence and limits.
 2. Replace/expand starter food values using a verified food-composition dataset (including Indian foods and clear raw/cooked bases).
-3. Add a genuine multi-day program with volume distribution, exercise substitutions, performance-aware progression and test cases.
+3. Expand the starter multi-day program with more exercise substitutions, performance-aware progression, weekly volume checks and test cases.
 4. Improve inventory unit conversion and support product-label data saved to a custom food catalogue.
 5. Add meal-plan scheduling, nutrition totals across a day/week, and clearer data-quality flags.
 6. Test install/offline/update/backup behaviours on the target iPhone and Safari version.
@@ -78,7 +83,7 @@ There are no runtime dependencies. Validate JavaScript syntax with:
 node --check app.js
 ```
 
-Serve via localhost/HTTPS, then verify: profile save; workout generation; session logging; equipment toggles; pantry entry/edit/removal; recipe checklist review/approval/purchase update; catalogue and label assessments; water logging/target; weight logging; export/restore; offline reload.
+Serve via localhost/HTTPS, then verify: profile save; workout generation; session logging; equipment toggles; water logging/target; weight logging; export/restore; offline reload.
 
 ## Privacy reminder
 

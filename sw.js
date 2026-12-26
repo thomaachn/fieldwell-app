@@ -1,5 +1,5 @@
 'use strict';
-const CACHE_NAME = 'fieldwell-app-shell-v1';
+const CACHE_NAME = 'fieldwell-app-shell-v19';
 const APP_SHELL = [
   './',
   './index.html',
